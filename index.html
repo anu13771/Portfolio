@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anushka Gupta | Aspiring Data Engineer Portfolio</title>
+  <meta name="description" content="Professional portfolio of Anushka Gupta, an aspiring Data Engineer. Specializing in building scalable ETL pipelines, big data technologies, and database design.">
+  
+  <!-- Preconnect and Load Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Interactive Network Particle Canvas -->
+  <canvas id="pipeline-bg"></canvas>
+
+  <!-- Navigation Bar -->
+  <header class="header">
+    <nav class="nav-container">
+      <a href="#hero" class="logo">Anushka<span>.</span></a>
+      
+      <div class="nav-links">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link contact-pill">Contact</a>
+      </div>
+      
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-outline">Let's talk</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero -->
+    <section id="hero" class="hero-section">
+      <div class="hero-content">
+        <div class="tagline-badge">
+          <span class="pulse-dot"></span> Available for Fall 2026 Co-Op / Full-Time
+        </div>
+        <h1 class="hero-title">
+          Anushka Gupta
+        </h1>
+        <p class="hero-subtitle">
+          Aspiring Data Engineer <span class="separator">|</span> Big Data · ETL/ELT Pipelines · SQL · Python · Spark
+        </p>
+        <p class="hero-tagline">"Designing robust architectures that turn raw data into scalable pipelines"</p>
+        
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            View My Work <i data-lucide="arrow-down" class="btn-icon"></i>
+          </a>
+          <a href="https://github.com/anu13771" class="btn btn-glass" target="_blank" rel="noopener noreferrer">
+            View GitHub Profile <i data-lucide="github" class="btn-icon"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Subtle visual indicator -->
+      <div class="scroll-indicator">
+        <span class="mouse-icon">
+          <span class="wheel"></span>
+        </span>
+        <span class="scroll-text">Scroll Down</span>
+      </div>
+    </section>
+
+    <!-- Section 2: About & Interactive Pipeline Simulator -->
+    <section id="about" class="section about-section">
+      <div class="section-container">
+        <div class="grid grid-2col">
+          <div class="about-text fade-in-element">
+            <span class="section-number">01 — ABOUT</span>
+            <h2 class="section-heading">Architecting clean data flows.</h2>
+            <p class="about-paragraph">
+              Detail-oriented aspiring Data Engineer with hands-on experience in building data pipelines, database design, ETL/ELT workflows, and optimization using SQL, Python, Spark, and Cloud Platforms. I transform complex, unstructured raw data into clean, structured, and scalable data systems.
+            </p>
+            
+            <div class="stats-row">
+              <div class="stat-item">
+                <span class="stat-val">1</span>
+                <span class="stat-lbl">Internship</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-val">3</span>
+                <span class="stat-lbl">Pipelines Built</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-val">3</span>
+                <span class="stat-lbl">Certifications</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-val">MSRIT</span>
+                <span class="stat-lbl">Final Year @ B.E.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Pipeline Widget -->
+          <div class="about-interactive fade-in-element">
+            <div class="pipeline-simulator-card glass-card">
+              <div class="card-header">
+                <div class="header-dots">
+                  <span class="dot-red"></span>
+                  <span class="dot-yellow"></span>
+                  <span class="dot-green"></span>
+                </div>
+                <div class="header-title">Live ETL Pipeline Simulator</div>
+                <div class="pipeline-status" id="pipeline-status-badge">
+                  <span class="status-indicator idle"></span> Idle
+                </div>
+              </div>
+              
+              <div class="card-body">
+                <div class="pipeline-visual">
+                  <div class="pipeline-node" id="node-extract" data-label="Extract">
+                    <i data-lucide="arrow-down-to-line"></i>
+                    <span>Raw Logs</span>
+                  </div>
+                  <div class="pipeline-link" id="link-1"></div>
+                  <div class="pipeline-node" id="node-validate" data-label="Validate">
+                    <i data-lucide="check-square"></i>
+                    <span>Schema</span>
+                  </div>
+                  <div class="pipeline-link" id="link-2"></div>
+                  <div class="pipeline-node" id="node-transform" data-label="Transform">
+                    <i data-lucide="cpu"></i>
+                    <span>Spark ETL</span>
+                  </div>
+                  <div class="pipeline-link" id="link-3"></div>
+                  <div class="pipeline-node" id="node-load" data-label="Load">
+                    <i data-lucide="database"></i>
+                    <span>Warehouse</span>
+                  </div>
+                </div>
+
+                <div class="pipeline-log-console">
+                  <div class="console-line text-muted">// Click run to simulate automated data ingestion</div>
+                  <div class="console-body" id="pipeline-logs"></div>
+                </div>
+
+                <div class="pipeline-metrics">
+                  <div class="metric-box">
+                    <span class="m-label">Rows Ingested</span>
+                    <span class="m-val" id="metric-rows">0</span>
+                  </div>
+                  <div class="metric-box">
+                    <span class="m-label">Errors Detected</span>
+                    <span class="m-val" id="metric-errors">0</span>
+                  </div>
+                  <div class="metric-box">
+                    <span class="m-label">Ingestion Speed</span>
+                    <span class="m-val" id="metric-speed">0 ms</span>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary btn-block" id="btn-run-pipeline">
+                  <i data-lucide="play" class="btn-icon"></i> Run ETL Pipeline
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Skills -->
+    <section id="skills" class="section skills-section">
+      <div class="section-container">
+        <span class="section-number">02 — SKILLS</span>
+        <h2 class="section-heading">The toolkit.</h2>
+        
+        <div class="grid grid-2col gap-lg">
+          <!-- Card 1: Data Pipelines & Big Data -->
+          <div class="skill-card glass-card fade-in-element">
+            <div class="skill-card-header">
+              <div class="skill-icon-container">
+                <i data-lucide="git-branch" class="icon-accent"></i>
+              </div>
+              <h3>Data Pipelines & Big Data</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">Apache Spark</span>
+              <span class="skill-pill">ETL / ELT</span>
+              <span class="skill-pill">Apache Airflow</span>
+              <span class="skill-pill">Kafka</span>
+              <span class="skill-pill">dbt</span>
+              <span class="skill-pill">Data Pipelines</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Data & Databases -->
+          <div class="skill-card glass-card fade-in-element">
+            <div class="skill-card-header">
+              <div class="skill-icon-container">
+                <i data-lucide="database" class="icon-accent"></i>
+              </div>
+              <h3>Data & Databases</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">SQL</span>
+              <span class="skill-pill">PostgreSQL</span>
+              <span class="skill-pill">MySQL</span>
+              <span class="skill-pill">Microsoft SQL Server</span>
+              <span class="skill-pill">BigQuery</span>
+              <span class="skill-pill">Data Warehouse</span>
+              <span class="skill-pill">Schema Design</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Cloud & DevOps -->
+          <div class="skill-card glass-card fade-in-element">
+            <div class="skill-card-header">
+              <div class="skill-icon-container">
+                <i data-lucide="cloud" class="icon-accent"></i>
+              </div>
+              <h3>Cloud & DevOps</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">AWS (S3, EC2)</span>
+              <span class="skill-pill">Docker</span>
+              <span class="skill-pill">Git</span>
+              <span class="skill-pill">Linux</span>
+              <span class="skill-pill">CI / CD</span>
+              <span class="skill-pill">Bash Scripting</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Engineering Tools & Analytics -->
+          <div class="skill-card glass-card fade-in-element">
+            <div class="skill-card-header">
+              <div class="skill-icon-container">
+                <i data-lucide="terminal" class="icon-accent"></i>
+              </div>
+              <h3>Engineering Tools & Analytics</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">Pandas</span>
+              <span class="skill-pill">NumPy</span>
+              <span class="skill-pill">Jupyter Notebook</span>
+              <span class="skill-pill">Query Optimization</span>
+              <span class="skill-pill">Tableau</span>
+              <span class="skill-pill">Power BI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Experience -->
+    <section id="experience" class="section experience-section">
+      <div class="section-container">
+        <span class="section-number">03 — EXPERIENCE</span>
+        <h2 class="section-heading">Where I've worked.</h2>
+        
+        <div class="timeline">
+          <div class="timeline-item fade-in-element">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glass-card">
+              <div class="timeline-header">
+                <div>
+                  <h3 class="role-title">Data Analyst Intern</h3>
+                  <div class="company-sub">
+                    <span class="company-name">Medi Assist</span>
+                    <span class="location-dot">•</span>
+                    <span class="location">Bangalore</span>
+                    <span class="location-dot">•</span>
+                    <a href="https://drive.google.com/file/d/1NEpoYjThG3_mlythW_Hq6cmpvgZru1Ni/view" target="_blank" rel="noopener noreferrer" class="intern-cert-link">
+                      <i data-lucide="award" class="cert-inline-icon"></i> View Certificate
+                    </a>
+                  </div>
+                </div>
+                <span class="date-badge">Jul 2025 — Sep 2025</span>
+              </div>
+              <div class="timeline-body">
+                <ul class="experience-list">
+                  <li>
+                    <i data-lucide="trending-up" class="bullet-icon"></i>
+                    <span>Worked with large-scale healthcare claims datasets; designed and automated raw data ingestion scripts using SQL and Python.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="check" class="bullet-icon"></i>
+                    <span>Improved target data quality by 20% by implementing automated validation checks for resolving duplicate schemas, missing indexes, and type conflicts.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="bar-chart-2" class="bullet-icon"></i>
+                    <span>Performed exploratory analysis on claiming anomalies; optimized critical PostgreSQL staging queries to improve dashboard ETL updates for stakeholders.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Projects -->
+    <section id="projects" class="section projects-section">
+      <div class="section-container">
+        <span class="section-number">04 — PROJECTS</span>
+        <h2 class="section-heading">Selected work.</h2>
+        
+        <div class="projects-grid">
+          <!-- Card 1 -->
+          <div class="project-card glass-card fade-in-element">
+            <div class="project-card-header">
+              <span class="project-index">01</span>
+              <div class="project-metric">
+                <span class="metric-num">+25%</span>
+                <span class="metric-text">Query Performance</span>
+              </div>
+            </div>
+            
+            <h3 class="project-title">Customer Shopping Behavior</h3>
+            <span class="project-subtitle">Pipeline & Warehouse Analytics</span>
+            
+            <p class="project-desc">
+              Designed and built an end-to-end data pipeline processing transaction records. Implemented Star Schema design in PostgreSQL, engineered ETL staging using Spark, and created Power BI dashboards with automated metric calculations.
+            </p>
+            
+            <div class="project-tags">
+              <span>Python</span>
+              <span>PostgreSQL</span>
+              <span>Apache Spark</span>
+              <span>Power BI</span>
+            </div>
+            
+            <a href="https://github.com/anu13771/customer_behaviour_analysis" class="btn btn-text-link" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="github"></i> View on GitHub <i data-lucide="external-link" class="arrow-icon"></i>
+            </a>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="project-card glass-card fade-in-element">
+            <div class="project-card-header">
+              <span class="project-index">02</span>
+              <div class="project-metric">
+                <span class="metric-num">1.2M+</span>
+                <span class="metric-text">Rows Processed</span>
+              </div>
+            </div>
+            
+            <h3 class="project-title">Road Accident Analysis</h3>
+            <span class="project-subtitle">Operational Reporting Pipeline</span>
+            
+            <p class="project-desc">
+              Ingested large public datasets into a structured analytical warehouse. Scheduled and monitored ETL tasks using Apache Airflow, generating transformed models for automated Tableau report delivery.
+            </p>
+            
+            <div class="project-tags">
+              <span>SQL</span>
+              <span>Excel</span>
+              <span>Tableau</span>
+              <span>Apache Airflow</span>
+            </div>
+            
+            <a href="https://github.com/anu13771/Road-Accident-Analysis" class="btn btn-text-link" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="github"></i> View on GitHub <i data-lucide="external-link" class="arrow-icon"></i>
+            </a>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="project-card glass-card fade-in-element">
+            <div class="project-card-header">
+              <span class="project-index">03</span>
+              <div class="project-metric">
+                <span class="metric-num">70%</span>
+                <span class="metric-text">Process Speedup</span>
+              </div>
+            </div>
+            
+            <h3 class="project-title">AI-Powered Resume Analyzer</h3>
+            <span class="project-subtitle">Document Ingestion Pipeline</span>
+            
+            <p class="project-desc">
+              Automated document processing pipeline that extracts structural details from unstructured PDFs. Dockerized the processing API endpoints, designed an indexed staging database, and improved extraction throughput by 70%.
+            </p>
+            
+            <div class="project-tags">
+              <span>Python</span>
+              <span>Pandas</span>
+              <span>NLP</span>
+              <span>REST API</span>
+              <span>Docker</span>
+            </div>
+            
+            <a href="https://github.com/anu13771" class="btn btn-text-link" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="github"></i> View on GitHub <i data-lucide="external-link" class="arrow-icon"></i>
+            </a>
+          </div>
+
+          <!-- Card 4 (Want to see more?) -->
+          <div class="project-card glass-card cta-project-card fade-in-element">
+            <div class="cta-card-content">
+              <div class="spark-icon">
+                <i data-lucide="sparkles" class="icon-glow"></i>
+              </div>
+              <h3 class="project-title">Want to see <span class="gradient-text">more?</span></h3>
+              <p class="project-desc">
+                My GitHub has the full archive — custom orchestration workflows, schema diagrams, DB migrations, and experiments in progress.
+              </p>
+              
+              <a href="https://github.com/anu13771" class="btn btn-primary" id="explore-github-btn" target="_blank" rel="noopener noreferrer">
+                Explore GitHub <i data-lucide="arrow-right" class="btn-icon"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Certifications -->
+    <section id="certifications" class="section certifications-section">
+      <div class="section-container">
+        <span class="section-number">05 — CERTIFICATIONS</span>
+        <h2 class="section-heading">Always learning.</h2>
+        
+        <div class="certifications-list">
+          <!-- Cert 1 -->
+          <div class="cert-card glass-card fade-in-element">
+            <div class="cert-icon-col">
+              <div class="cert-icon-bg">
+                <i data-lucide="bar-chart-3" class="icon-accent"></i>
+              </div>
+            </div>
+            <div class="cert-details">
+              <h3 class="cert-title">Introduction to Data Engineering</h3>
+              <p class="cert-subtext">SQL · ETL Processes · Cloud Data Warehousing</p>
+              <span class="cert-date">Mar 2025</span>
+            </div>
+            <div class="cert-action">
+              <a href="https://github.com/anu13771/Portfolio-docs/raw/main/certficate2.pdf" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">
+                View Certificate <i data-lucide="external-link" class="btn-icon"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="cert-card glass-card fade-in-element">
+            <div class="cert-icon-col">
+              <div class="cert-icon-bg">
+                <i data-lucide="wrench" class="icon-accent"></i>
+              </div>
+            </div>
+            <div class="cert-details">
+              <h3 class="cert-title">Backend Development</h3>
+              <p class="cert-subtext">REST APIs · Databases · Process Automation — PW Skills</p>
+              <span class="cert-date">Jan 2025</span>
+            </div>
+            <div class="cert-action">
+              <a href="https://github.com/anu13771/Portfolio-docs/raw/main/PW%20skill%20cerificate.pdf" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">
+                View Certificate <i data-lucide="external-link" class="btn-icon"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="cert-card glass-card fade-in-element">
+            <div class="cert-icon-col">
+              <div class="cert-icon-bg">
+                <i data-lucide="binary" class="icon-accent"></i>
+              </div>
+            </div>
+            <div class="cert-details">
+              <h3 class="cert-title">30-Days SQL Micro Course</h3>
+              <p class="cert-subtext">Extraction · Query Optimization · Database Tuning</p>
+              <span class="cert-date">Jul 2025</span>
+            </div>
+            <div class="cert-action">
+              <a href="https://github.com/anu13771/Portfolio-docs/raw/main/sql%20cerification.pdf" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">
+                View Certificate <i data-lucide="external-link" class="btn-icon"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Education -->
+    <section id="education" class="section education-section">
+      <div class="section-container">
+        <span class="section-number">06 — EDUCATION</span>
+        <h2 class="section-heading">Foundations.</h2>
+        
+        <div class="education-card glass-card fade-in-element">
+          <div class="edu-left">
+            <div class="edu-icon-bg">
+              <i data-lucide="graduation-cap" class="icon-accent"></i>
+            </div>
+            <div class="edu-details">
+              <h3 class="edu-school">MS Ramaiah Institute of Technology</h3>
+              <p class="edu-degree">B.E — Electronics & Telecommunication Engineering</p>
+              <span class="edu-location">Bangalore, Karnataka</span>
+            </div>
+          </div>
+          <div class="edu-right">
+            <div class="edu-stat">
+              <span class="edu-stat-lbl">DURATION</span>
+              <span class="edu-stat-val">2022 — 2026</span>
+            </div>
+            <div class="edu-stat-divider"></div>
+            <div class="edu-stat">
+              <span class="edu-stat-lbl">CGPA</span>
+              <span class="edu-stat-val cgpa-highlight">7.82 <span class="max-cgpa">/ 10</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Contact -->
+    <section id="contact" class="section contact-section">
+      <div class="section-container">
+        <div class="contact-box fade-in-element">
+          <span class="section-number">GET IN TOUCH</span>
+          <h2 class="contact-title">Let's build something <span class="gradient-text">scalable.</span></h2>
+          <p class="contact-subtitle">
+            I'm currently exploring Data Engineering opportunities. Open to roles, pipeline collaborations, and good coffee.
+          </p>
+          
+          <!-- Terminal Contact Form Panel -->
+          <div class="terminal-contact-card glass-card">
+            <div class="card-header">
+              <div class="header-dots">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </div>
+              <div class="header-title">bash - data_packet_streamer.sh</div>
+              <div class="terminal-status"><i data-lucide="radio" class="pulse-icon"></i> CONNECTED</div>
+            </div>
+            
+            <div class="card-body terminal-body">
+              <div class="terminal-console">
+                <div class="terminal-output" id="terminal-out">
+                  <span class="term-green">[SYS]</span> Initializing data packet transmission service...<br>
+                  <span class="term-green">[SYS]</span> Listening on localhost:5432... Ready.<br>
+                  <span class="term-yellow">[INPUT]</span> Please enter sender credentials & payload:
+                </div>
+                
+                <form id="terminal-form" class="terminal-inputs">
+                  <div class="term-input-row">
+                    <span class="term-prompt">visitor_name:~$</span>
+                    <input type="text" id="contact-name" placeholder="Enter your name..." required>
+                  </div>
+                  <div class="term-input-row">
+                    <span class="term-prompt">visitor_email:~$</span>
+                    <input type="email" id="contact-email" placeholder="Enter your email..." required>
+                  </div>
+                  <div class="term-input-row">
+                    <span class="term-prompt">data_payload:~$</span>
+                    <textarea id="contact-message" placeholder="Type your message details here..." rows="3" required></textarea>
+                  </div>
+                  
+                  <button type="submit" class="btn btn-primary" id="btn-stream-data">
+                    <i data-lucide="send" class="btn-icon"></i> Stream Message Packet
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-direct">
+            <a href="mailto:anushka13may@gmail.com" class="direct-email-btn">
+              <i data-lucide="mail"></i> anushka13may@gmail.com
+            </a>
+          </div>
+
+          <div class="social-links">
+            <a href="https://www.linkedin.com/in/anushka-gupta-688851301/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn">
+              <i data-lucide="linkedin"></i>
+            </a>
+            <a href="https://github.com/anu13771" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub">
+              <i data-lucide="github"></i>
+            </a>
+            <a href="mailto:anushka13may@gmail.com" class="social-icon-btn" aria-label="Email">
+              <i data-lucide="mail"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <p>Built by Anushka Gupta &copy; 2025</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
